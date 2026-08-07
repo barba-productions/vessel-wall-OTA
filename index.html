@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e35">
+  <title>Vessel Wall Installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --ink: #102e35;
+      --paper: #f5f2e9;
+      --surface: #fffdf7;
+      --line: #b8c7c7;
+      --signal: #dc542f;
+      --water: #177783;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(16, 46, 53, .055) 31px 32px),
+        var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: clamp(36px, 8vh, 88px) 0 48px;
+    }
+
+    header {
+      padding-bottom: 24px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--water);
+      font-family: "Trebuchet MS", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 62ch;
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+
+    .install-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    esp-web-install-button {
+      --esp-tools-button-color: var(--signal);
+      --esp-tools-button-text-color: white;
+      --esp-tools-button-border-radius: 3px;
+    }
+
+    .install-button {
+      min-width: 190px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 3px;
+      color: white;
+      background: var(--signal);
+      font: 700 1rem "Trebuchet MS", sans-serif;
+      cursor: pointer;
+    }
+
+    .version {
+      color: #4f6265;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: .9rem;
+    }
+
+    ol {
+      margin: 14px 0 0;
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    .support {
+      color: #6e3d24;
+      font-weight: 700;
+    }
+
+    footer {
+      padding-top: 22px;
+      color: #5c6b6d;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: .85rem;
+    }
+
+    a { color: var(--water); }
+
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Vessel Wall</h1>
+        <p class="subtitle">ESP32 factory installer</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Install firmware</h2>
+      <p>Connect a supported ESP32 board with a USB data cable. Installation erases the device and writes the complete Vessel Wall factory image.</p>
+      <div class="install-row">
+        <esp-web-install-button manifest="manifest.json">
+          <button class="install-button" slot="activate">Install Vessel Wall</button>
+          <span class="support" slot="unsupported">Use current Chrome or Edge on a desktop computer.</span>
+          <span class="support" slot="not-allowed">Serial access requires this secure GitHub Pages site.</span>
+        </esp-web-install-button>
+        <span class="version">Firmware 1.0.1</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>After installation</h2>
+      <ol>
+        <li>Disconnect and reconnect power.</li>
+        <li>Join the <strong>VESSEL-WALL</strong> Wi-Fi network.</li>
+        <li>Open <strong>192.168.4.1</strong> and select the operating Wi-Fi network.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Later updates are installed from the Vessel Wall settings page. Release files are available in the <a href="https://github.com/barba-productions/vessel-wall-OTA/releases">firmware archive</a>.
+    </footer>
+  </main>
+</body>
+</html>

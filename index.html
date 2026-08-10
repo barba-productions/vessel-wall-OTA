@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102e35">
+  <meta name="theme-color" content="#000000">
   <title>Vessel Wall Installer</title>
   <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   <style>
     :root {
-      --ink: #102e35;
-      --paper: #f5f2e9;
-      --surface: #fffdf7;
-      --line: #b8c7c7;
-      --signal: #dc542f;
-      --water: #177783;
+      --ink: #ffffff;
+      --paper: #000000;
+      --line: #454545;
+      --muted: #b8b8b8;
     }
 
     * { box-sizing: border-box; }
@@ -22,10 +20,8 @@
       min-height: 100vh;
       margin: 0;
       color: var(--ink);
-      background:
-        repeating-linear-gradient(0deg, transparent 0 31px, rgba(16, 46, 53, .055) 31px 32px),
-        var(--paper);
-      font-family: Georgia, "Times New Roman", serif;
+      background: var(--paper);
+      font-family: "Courier New", monospace;
     }
 
     main {
@@ -36,23 +32,23 @@
 
     header {
       padding-bottom: 24px;
-      border-bottom: 3px solid var(--ink);
+      border-bottom: 1px solid var(--line);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 8vw, 4.5rem);
-      line-height: .95;
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 1;
       letter-spacing: 0;
     }
 
+    .byline,
     .subtitle {
       margin: 8px 0 0;
-      color: var(--water);
-      font-family: "Trebuchet MS", sans-serif;
-      font-weight: 700;
-      text-transform: uppercase;
+      color: var(--muted);
     }
+
+    .subtitle { text-transform: uppercase; }
 
     section {
       padding: 28px 0;
@@ -71,6 +67,8 @@
       line-height: 1.55;
     }
 
+    a { color: var(--ink); }
+
     .install-row {
       display: flex;
       align-items: center;
@@ -80,25 +78,24 @@
     }
 
     esp-web-install-button {
-      --esp-tools-button-color: var(--signal);
-      --esp-tools-button-text-color: white;
-      --esp-tools-button-border-radius: 3px;
+      --esp-tools-button-color: #ffffff;
+      --esp-tools-button-text-color: #000000;
+      --esp-tools-button-border-radius: 0;
     }
 
     .install-button {
       min-width: 190px;
       padding: 14px 20px;
       border: 0;
-      border-radius: 3px;
-      color: white;
-      background: var(--signal);
-      font: 700 1rem "Trebuchet MS", sans-serif;
+      border-radius: 0;
+      color: #000000;
+      background: #ffffff;
+      font: 700 1rem "Courier New", monospace;
       cursor: pointer;
     }
 
     .version {
-      color: #4f6265;
-      font-family: "Trebuchet MS", sans-serif;
+      color: var(--muted);
       font-size: .9rem;
     }
 
@@ -109,14 +106,13 @@
     }
 
     .support {
-      color: #6e3d24;
+      color: #ffffff;
       font-weight: 700;
     }
 
     footer {
       padding-top: 22px;
-      color: #5c6b6d;
-      font-family: "Trebuchet MS", sans-serif;
+      color: var(--muted);
       font-size: .85rem;
     }
 
@@ -127,6 +123,7 @@
     <header>
       <div>
         <h1>Vessel Wall</h1>
+        <p class="byline">by LH Barbarini</p>
         <p class="subtitle">ESP32 factory installer</p>
       </div>
     </header>
@@ -140,7 +137,7 @@
           <span class="support" slot="unsupported">Use current Chrome or Edge on a desktop computer.</span>
           <span class="support" slot="not-allowed">Serial access requires this secure GitHub Pages site.</span>
         </esp-web-install-button>
-        <span class="version">Firmware 1.0.1</span>
+        <span class="version">Firmware 1.0.2</span>
       </div>
     </section>
 
@@ -150,7 +147,9 @@
         <li>Disconnect and reconnect power.</li>
         <li>Join the <strong>VESSEL-WALL</strong> Wi-Fi network.</li>
         <li>Open <strong>192.168.4.1</strong> and select the operating Wi-Fi network.</li>
+        <li>Open the settings page and enter your Vessel Wall API key.</li>
       </ol>
+      <p>Vessel data requires an API key. Request access by emailing <a href="mailto:lhbarbarini@gmail.com?subject=Vessel%20Wall%20API%20key%20request">lhbarbarini@gmail.com</a>.</p>
     </section>
 
     <footer>

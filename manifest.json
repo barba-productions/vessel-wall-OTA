@@ -1,6 +1,7 @@
 {
   "name": "Vessel Wall",
-  "version": "1.0.5",
+  "version": "1.0.6",
+  "ota": "firmware-1.0.6.bin",
   "new_install_prompt_erase": true,
   "builds": [
     {

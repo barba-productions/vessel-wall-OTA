@@ -1,17 +1,18 @@
-﻿{
-  "name": "Vessel Wall",
-  "version": "1.0.7",
-  "ota": "firmware-1.0.7.bin",
-  "new_install_prompt_erase": true,
-  "builds": [
-    {
-      "chipFamily": "ESP32",
-      "parts": [
-        {
-          "path": "factory.bin",
-          "offset": 0
-        }
-      ]
-    }
-  ]
+{
+    "name":  "Vessel Wall",
+    "version":  "1.0.7",
+    "ota":  "firmware-1.0.7.bin",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32",
+                       "parts":  [
+                                     {
+                                         "path":  "factory.bin",
+                                         "offset":  0
+                                     }
+                                 ]
+                   }
+               ],
+    "cache_epoch":  1797912694
 }
